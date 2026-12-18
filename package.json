@@ -1,0 +1,31 @@
+{
+  "name": "persona-2026",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "2026 人设鉴定所：15 道题，鉴定你的 2026 年度人设",
+  "scripts": {
+    "predev": "node scripts/gen-qr.mjs",
+    "dev": "vite",
+    "prebuild": "node scripts/gen-qr.mjs",
+    "build": "tsc --noEmit && vite build",
+    "build:single": "tsc --noEmit && vite build --config vite.config.single.ts",
+    "preview": "vite preview --port 4173 --strictPort",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "vitest run --config vitest.e2e.config.ts e2e/smoke e2e/bundle-size",
+    "screenshots": "vitest run --config vitest.e2e.config.ts e2e/screenshots",
+    "icons": "node scripts/gen-icons.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^26.0.0",
+    "playwright": "^1.66.0",
+    "qrcode-generator": "^2.0.4",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.4",
+    "vite-plugin-singlefile": "^2.3.4",
+    "vitest": "^5.1.2"
+  }
+}
