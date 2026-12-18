@@ -50,7 +50,7 @@ npm run typecheck     # tsc --noEmit
 
 e2e 通过 `channel: 'chrome'` 使用本机已安装的 Google Chrome，不会额外下载浏览器。
 
-冒烟测试覆盖：首页 → 15 题（含两次过场）→ 结果页四维与编号 → localStorage 写入 → 刷新后「查看上次结果」→ 作答中途刷新可继续 → 「再测一次」重置 → 卡片生成为 1080×1440 JPEG → 复制到剪贴板 → 键盘作答 → `prefers-reduced-motion` 下直接呈现最终状态。
+冒烟测试覆盖：首页 → 15 题（含两次过场）→ 结果页四维与编号 → localStorage 写入 → 刷新后「查看上次结果」→ 作答中途刷新可继续 → 「再测一次」重置 → 卡片生成为 1080×1440 JPEG → 复制到剪贴板 → 键盘作答 → `prefers-reduced-motion` 下直接呈现最终状态。另有 `e2e/title-wrap` 在 375px 与 390px 下分别以开启 / 关闭 `text-wrap: balance` 枚举 16 个称号，断言结果页没有单字孤行。
 
 单测里的 `tests/persona-coverage.test.ts` 会枚举 16 个人设：为每个人设给出一组能到达它的具体答案、四维分、编号和随机作答下的出现频率（实测 3.7%–8.4%），并断言没有任何字段为空。
 
@@ -78,7 +78,7 @@ e2e 通过 `channel: 'chrome'` 使用本机已安装的 Google Chrome，不会�
 | 文件 | 内容 |
 |---|---|
 | `src/content/questions.ts` | 15 道题（`QUESTIONS`）和两句过场文案（`INTERLUDES`）。每个选项的 `effects` 是对该维度的增减分，取值 `-2 / -1 / 1 / 2`，至少写一项 |
-| `src/content/personas.ts` | 16 个人设：称号、判词、3 条说明书、2027 预言、最搭人设。`index` 固定为 `卷力·8 + 人机·4 + 社交·2 + 玄学`（高 = 1），`bestMatchId` 指向 `15 - index` 的人设 |
+| `src/content/personas.ts` | 16 个人设：称号、判词、3 条说明书、2027 预言、最搭人设。`index` 固定为 `卷力·8 + 人机·4 + 社交·2 + 玄学`（高 = 1），`bestMatchId` 指向 `15 - index` 的人设；375px 下放不进一行的长称号用 `titleBreakAfter` 标注在第几个字后断行（窄屏专用，每行至少 2 字），单测会检查该有的都有 |
 | `src/content/dimensions.ts` | 四维的名称、两极标签和说明 |
 
 计分规则（`src/core/scoring.ts`）：每维先把所选选项的 `effects` 求和得到原始分，再按题库推出最小值、最大值和「随机作答的期望值」，分段线性归一化到 0–100，期望值恰好对应 50。因此改了 `effects` 之后不需要手调阈值，但请看一眼 `tests/persona.test.ts`：它会用 16 个贪心策略向量验证 16 个人设仍然全部可达，并用两万组随机答案检查每个人设的出现频率在 2%–12% 之间；不可达或分布失衡时会直接报出是哪个人设。

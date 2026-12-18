@@ -177,6 +177,7 @@
   font-weight: 700;
   line-height: 1.4;
   margin-bottom: 28px;
+  text-wrap: balance;
 }
 .options {
   display: flex;
@@ -311,6 +312,8 @@
   line-height: 1.25;
   letter-spacing: 0.04em;
   overflow-wrap: anywhere;
+  /* 长称号折行时让两行长度接近，不留下单字孤行；不支持时由 .title-br 兜底 */
+  text-wrap: balance;
 }
 .stamp {
   position: absolute;
@@ -333,6 +336,7 @@
   font-size: 16px;
   line-height: 1.75;
   color: var(--ink-2);
+  text-wrap: pretty;
 }
 .cert-section {
   margin-bottom: 24px;
@@ -408,6 +412,13 @@
   font-size: 19px;
   font-weight: 600;
   line-height: 1.6;
+  text-wrap: pretty;
+}
+/* 语义断点只在窄屏生效：480px 以上长称号单行放得下，不需要断 */
+@media (min-width: 480px) {
+  .title-br {
+    display: none;
+  }
 }
 .best-match {
   margin-bottom: 18px;

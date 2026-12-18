@@ -31,6 +31,8 @@ export interface Persona {
   /** 0..15 = 卷力·8 + 人机·4 + 社交·2 + 玄学（高 = 1） */
   index: number;
   title: string;
+  /** 窄屏上在第几个字符（按码点计）之后断行，避免长称号留下单字孤行；短称号不设。 */
+  titleBreakAfter?: number;
   verdict: string;
   manual: [string, string, string];
   prophecy: string;

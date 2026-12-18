@@ -72,6 +72,20 @@ describe('personas', () => {
       expect(p.bestMatchId).not.toBe(p.id);
     }
   });
+  it('gives every title that would wrap on a 375px screen a semantic break with ≥ 2 characters per line', () => {
+    // 375px 下称号可用宽约 225px，34px 字号加 0.04em 字距约放 6.3 个全角字；ASCII 按半宽估算
+    const units = (s: string) => [...s].reduce((n, ch) => n + (/[ -~]/.test(ch) ? 0.55 : 1), 0);
+    for (const p of PERSONAS) {
+      if (units(p.title) <= 6.3) continue;
+      const chars = [...p.title];
+      expect(p.titleBreakAfter, `${p.title} needs titleBreakAfter`).toBeDefined();
+      const at = p.titleBreakAfter!;
+      expect(at, p.title).toBeGreaterThanOrEqual(2);
+      expect(at, p.title).toBeLessThanOrEqual(chars.length - 2);
+      expect(chars[at - 1], `${p.title}: line 1 must not end with an opening mark`).not.toMatch(/[「『（(]/);
+      expect(chars[at], `${p.title}: line 2 must not start with closing punctuation`).not.toMatch(/[」』）)·，。！？、]/);
+    }
+  });
 });
 
 describe('content red lines', () => {

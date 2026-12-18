@@ -13,7 +13,7 @@
     "preview": "vite preview --port 4173 --strictPort",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:e2e": "vitest run --config vitest.e2e.config.ts e2e/smoke e2e/bundle-size e2e/single-file",
+    "test:e2e": "vitest run --config vitest.e2e.config.ts e2e/smoke e2e/bundle-size e2e/single-file e2e/title-wrap",
     "screenshots": "vitest run --config vitest.e2e.config.ts e2e/screenshots",
     "icons": "node scripts/gen-icons.mjs",
     "typecheck": "node scripts/gen-qr.mjs && tsc --noEmit"

@@ -1,5 +1,5 @@
 import { BRAND, bestMatchFor } from '../../share/text';
-import type { Assessment } from '../../core/types';
+import type { Assessment, Persona } from '../../core/types';
 import { dimensionBars } from '../dimensions';
 import { escapeHtml } from '../dom';
 import { cardIcon, copyIcon, redoIcon, shareIcon } from '../icons';
@@ -9,6 +9,14 @@ export interface ResultProps {
   assessment: Assessment;
   storageOk: boolean;
   canShare: boolean;
+}
+
+/** 称号 HTML：长称号在语义断点处插入只在窄屏生效的 <br>，兜底不支持 text-wrap: balance 的 WebView。 */
+export function personaTitleHtml(persona: Persona): string {
+  const chars = [...persona.title];
+  const at = persona.titleBreakAfter;
+  if (at === undefined || at <= 0 || at >= chars.length) return escapeHtml(persona.title);
+  return `${escapeHtml(chars.slice(0, at).join(''))}<br class="title-br">${escapeHtml(chars.slice(at).join(''))}`;
 }
 
 export function resultView({ assessment: a, storageOk, canShare }: ResultProps): string {
@@ -26,7 +34,7 @@ export function resultView({ assessment: a, storageOk, canShare }: ResultProps):
       </header>
       <div class="persona-block">
         <p class="persona-label">年度人设</p>
-        <h1 class="persona-title" id="persona-title" tabindex="-1" data-test="persona-title">${escapeHtml(persona.title)}</h1>
+        <h1 class="persona-title" id="persona-title" tabindex="-1" data-test="persona-title">${personaTitleHtml(persona)}</h1>
         <div class="stamp" data-test="stamp" aria-hidden="true">${stampSvg('stamp-rough-result')}</div>
       </div>
       <p class="verdict">${escapeHtml(persona.verdict)}</p>

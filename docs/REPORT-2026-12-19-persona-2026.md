@@ -54,10 +54,10 @@
 | 项目 | 命令 | 结果 |
 |---|---|---|
 | 类型检查 | `npm run typecheck` | 通过 |
-| 单元测试 | `npm test` | 12 个文件 76 个用例全部通过 |
+| 单元测试 | `npm test` | 12 个文件 79 个用例全部通过 |
 | 生产构建 | `npm run build` | `dist/`：index.html 2.82KB、JS 38.69KB（gzip 15.6KB）、CSS 11.27KB（gzip 3.2KB） |
 | 单文件构建 | `npm run build:single` | `dist-single/index.html` 52.7KB |
-| 端到端 | `npm run test:e2e` | 12 个用例通过：冒烟 9（完整流程、持久化、续答、重置、卡片 1080×1440 JPEG、剪贴板、键盘、reduced-motion）+ 体积检查 2 + 单文件 `file://` 1 |
+| 端到端 | `npm run test:e2e` | 17 个用例通过：冒烟 9（完整流程、持久化、续答、重置、卡片 1080×1440 JPEG、剪贴板、键盘、reduced-motion）+ 体积检查 2 + 单文件 `file://` 1 + 称号断行 5（375/390px × balance 开/关 + 桌面单行） |
 | 截图 | `npm run screenshots` | 3 个用例通过，产物见下 |
 | Lighthouse（移动 / 桌面） | `lighthouse` 12，系统 Chrome headless | Performance 100 / Accessibility 100 / Best Practices 100 / SEO 100（FCP 1.1s，LCP 1.2s，TBT 0ms，CLS 0） |
 
@@ -83,3 +83,18 @@ npm run build && npm run preview   # 预览生产构建 http://localhost:4173
 - 分享链接依赖 `VITE_PUBLIC_URL`；未配置时用当前页面地址，`file://` 下省略链接。
 - 发布步骤（待 owner 授权）：合并到 `main` → 推送 → 按 README 部署到 GitHub Pages / Vercel / 对象存储，构建时设置 `VITE_PUBLIC_URL` → 真机抽查 → 在微信/朋友圈发一条带卡片的链接验证抓取预览。
 - 换成常青版或其它主题：题目与 16 个人设都在 `src/content/`，改 `effects` 后跑 `npm test`，可达性测试会指出哪个人设不可达；品牌名、`TAGLINE`、编号前缀分别在 `src/share/text.ts` 与 `src/core/serial.ts`；视觉 token 在 `src/styles/tokens.css`，印章文字在 `src/ui/stamp.ts`，图标重跑 `npm run icons`。
+
+## 7. 追加修复：窄屏称号的单字孤行（2026-12-19）
+
+问题：结果页 7 字称号在手机上折成「六边形玄学卷 / 王」，末行只剩一个字（见修复前的 `mobile-result-persona-15.png`、`mobile-result-persona-00.png`）。
+
+改法：
+
+1. `.persona-title` 与 `.question` 加 `text-wrap: balance`，`.verdict` / `.prophecy-text` 加 `text-wrap: pretty`（支持的浏览器直接把两行长度拉平）。
+2. 兜底：`Persona.titleBreakAfter`（按码点计的语义断点）写进 12 个长称号的内容里，`resultView` 在该处插入 `<br class="title-br">`，CSS 只在 <480px 显示；不支持 balance 的 WebView 也按语义断成「六边形 / 玄学卷王」「原生态 / 待机人类」「赛博卷王· / 开光版」这样的两行，每行 ≥ 2 字。单测校验：375px 下会折行的称号都必须有断点，且断点两侧各 ≥ 2 字、行首不是收尾标点、行尾不是起始标点。
+3. 鉴定书卡片上的称号一直是单行（字号 96→56px 自适应），新增单测断言 16 个称号在卡片上都 ≥ 64px，不会碰到下限，不存在折行问题。
+4. 新增 `e2e/title-wrap.e2e.test.ts`：用 `Range.getClientRects` 逐字测行，在 375px 与 390px 下分别以「开启 balance」和「强制关闭 balance（纯兜底）」两种方式枚举 16 个称号，断言每行 ≥ 2 字；桌面端断言仍为单行。
+
+验证：`npm test` 79 个单测、`npm run test:e2e` 17 个用例（含新增 5 个）全部通过；`npm run screenshots` 已重拍。
+
+新截图：`docs/screenshots/mobile-result-persona-15.png`、`mobile-result-persona-00.png`（390×844，已覆盖）、新增 `mobile-375-result-persona-15.png`、`mobile-375-result-persona-00.png`（375×812）；`mobile-quiz-q08.png`、`desktop-*` 也因题干启用 balance 而重拍。

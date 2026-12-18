@@ -1,18 +1,18 @@
 {
   "js": [
     {
-      "file": "index-CiLbV32a.js",
-      "rawBytes": 38693,
-      "gzipBytes": 15618
+      "file": "index-BBBuV9ih.js",
+      "rawBytes": 39082,
+      "gzipBytes": 15731
     }
   ],
   "css": [
     {
-      "file": "index-De-g_XDE.css",
-      "rawBytes": 11273,
-      "gzipBytes": 3165
+      "file": "index-BuTTUrR3.css",
+      "rawBytes": 11392,
+      "gzipBytes": 3207
     }
   ],
-  "jsGzipTotal": 15618,
+  "jsGzipTotal": 15731,
   "limitBytes": 153600
 }

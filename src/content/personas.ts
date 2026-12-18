@@ -9,6 +9,7 @@ export const PERSONAS: Persona[] = [
     id: pad(0),
     index: 0,
     title: '原生态待机人类',
+    titleBreakAfter: 3,
     verdict: '不卷、不社交、不靠 AI 也不信命，2026 年你把自己活成了一台超长待机的功能机，信号不多，但从不死机。',
     manual: [
       '启动缓慢但运行稳定，一年的待机功耗约等于别人一个季度。',
@@ -22,6 +23,7 @@ export const PERSONAS: Persona[] = [
     id: pad(1),
     index: 1,
     title: '转发锦鲤的隐士',
+    titleBreakAfter: 4,
     verdict: '你的社交电量常年底部 20%，但水逆期间该转的锦鲤一条没落，隐居也隐得很有仪式感。',
     manual: [
       '独处是充电，社交是耗电，出门一次要回血三天。',
@@ -35,6 +37,7 @@ export const PERSONAS: Persona[] = [
     id: pad(2),
     index: 2,
     title: '人间清醒社交咖',
+    titleBreakAfter: 4,
     verdict: '局局都到、班照上、账算得比谁都清，你是朋友圈里最会玩、也最不容易被忽悠的那个。',
     manual: [
       '社交是乐趣不是任务，但你从不在饭桌上做决定。',
@@ -48,6 +51,7 @@ export const PERSONAS: Persona[] = [
     id: pad(3),
     index: 3,
     title: '行走的锦鲤本鲤',
+    titleBreakAfter: 3,
     verdict: '别人转发锦鲤，你就是那条锦鲤：不卷、不靠 AI，靠脸熟和好运气把 2026 年混得风生水起。',
     manual: [
       '你的好运七成来自人缘，三成来自你真的拜过。',
@@ -61,6 +65,7 @@ export const PERSONAS: Persona[] = [
     id: pad(4),
     index: 4,
     title: 'AI 饲养的快乐宅',
+    titleBreakAfter: 6,
     verdict: '你把生活外包给 AI 的程度已经接近甲方，但你宅得清醒、不迷信，只信提示词写得好不好。',
     manual: [
       '一天不跟 AI 对话就觉得少了个同事，哪怕这个同事是你自己。',
@@ -87,6 +92,7 @@ export const PERSONAS: Persona[] = [
     id: pad(6),
     index: 6,
     title: '效率型社交达人',
+    titleBreakAfter: 3,
     verdict: '你用 AI 把活干完，再把省下的时间全拿去社交，理性得让人想给你递一张名片。',
     manual: [
       '你的日程表上，社交和睡觉一样是不可压缩的刚需。',
@@ -100,6 +106,7 @@ export const PERSONAS: Persona[] = [
     id: pad(7),
     index: 7,
     title: 'AI 带飞的锦鲤',
+    titleBreakAfter: 6,
     verdict: 'AI 替你加班，锦鲤替你转运，你替大家活跃气氛——2026 年你是团队里最不可替代的氛围资源。',
     manual: [
       '你的存在本身就是团建，开会都少不得你。',
@@ -113,6 +120,7 @@ export const PERSONAS: Persona[] = [
     id: pad(8),
     index: 8,
     title: '亲自内卷的苦行僧',
+    titleBreakAfter: 5,
     verdict: '别人靠 AI 提效、靠玄学减压，你靠自己硬扛，2026 年你没有捷径，全是脚印。',
     manual: [
       '你相信「自己做的才放心」，所以什么都自己做。',
@@ -126,6 +134,7 @@ export const PERSONAS: Persona[] = [
     id: pad(9),
     index: 9,
     title: '闭关开光的卷王',
+    titleBreakAfter: 5,
     verdict: '你一边拼命一边拜，桌上的摆件比同事还多，2026 年你卷得虔诚，宅得坚定。',
     manual: [
       '你的努力有仪式感：先整理桌面，再整理心情，最后才开工。',
@@ -139,6 +148,7 @@ export const PERSONAS: Persona[] = [
     id: pad(10),
     index: 10,
     title: '人间清醒型卷王',
+    titleBreakAfter: 5,
     verdict: '你卷得明明白白，社交得清清楚楚，不用 AI 也不信命，只信把事说清楚、把人处明白。',
     manual: [
       '你是会议室里最可能说「我们回到问题本身」的那个人。',
@@ -178,6 +188,7 @@ export const PERSONAS: Persona[] = [
     id: pad(13),
     index: 13,
     title: '赛博卷王·开光版',
+    titleBreakAfter: 5,
     verdict: '白天和 AI 并肩作战，深夜对着星盘复盘，2026 年你卷得有科技感，宅得有信仰。',
     manual: [
       '你给 AI 的提示词比给朋友的消息还长。',
@@ -204,6 +215,7 @@ export const PERSONAS: Persona[] = [
     id: pad(15),
     index: 15,
     title: '六边形玄学卷王',
+    titleBreakAfter: 3,
     verdict: '卷力拉满、AI 满级、社交在线、玄学加持，2026 年你唯一需要鉴定的是：你还是不是人类。',
     manual: [
       '你的一天有 48 小时，其中 24 小时是 AI 帮你活出来的。',

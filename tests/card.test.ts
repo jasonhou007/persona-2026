@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { assess } from '../src/core/assessment';
 import { PERSONAS } from '../src/content/personas';
 import { bitsFromIndex, strategyAnswers } from '../test-utils/persona-strategies';
-import { CARD_HEIGHT, CARD_WIDTH, drawCard } from '../src/share/card';
+import { CARD_HEIGHT, CARD_TITLE_MAX_WIDTH, CARD_WIDTH, drawCard } from '../src/share/card';
+import { fitFontSize } from '../src/share/card-layout';
 
 interface Call {
   m: string;
@@ -82,6 +83,14 @@ describe('drawCard', () => {
       expect(f).toMatch(/px/);
       expect(f).not.toMatch(/https?:|@font-face|url\(/);
       expect(f).toMatch(/serif|sans-serif/);
+    }
+  });
+  it('keeps every persona title on a single line on the card, well above the minimum size', () => {
+    // 全角按 1em、ASCII 按 0.6em 估算，比真实字形略宽，留出余量
+    const measure = (s: string, size: number) => [...s].reduce((n, ch) => n + (/[ -~]/.test(ch) ? 0.6 : 1) * size, 0);
+    for (const p of PERSONAS) {
+      const size = fitFontSize(p.title, CARD_TITLE_MAX_WIDTH, 96, 56, measure);
+      expect(size, p.title).toBeGreaterThanOrEqual(64);
     }
   });
 });

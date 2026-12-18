@@ -19,6 +19,8 @@ const SERIF = '"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC","S
 const SANS = '-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif';
 const MARGIN = 150;
 const CONTENT_WIDTH = CARD_WIDTH - MARGIN * 2;
+/** 称号永远单行：超出时按字号自适应缩小到 56px 为止（最长的称号也远用不到这个下限）。 */
+export const CARD_TITLE_MAX_WIDTH = CONTENT_WIDTH - 120;
 
 type Ctx = CanvasRenderingContext2D;
 
@@ -175,7 +177,7 @@ export function drawCard(ctx: Ctx, assessment: Assessment, bestMatch: Persona, o
 
   // 称号
   font(ctx, 96, SERIF, '700');
-  const titleSize = fitFontSize(assessment.persona.title, CONTENT_WIDTH - 120, 96, 56, (s, size) => {
+  const titleSize = fitFontSize(assessment.persona.title, CARD_TITLE_MAX_WIDTH, 96, 56, (s, size) => {
     font(ctx, size, SERIF, '700');
     return width(ctx, s);
   });

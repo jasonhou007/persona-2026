@@ -76,7 +76,7 @@ describe('resultView', () => {
   const html = resultView({ assessment: a, storageOk: true, canShare: true });
   it('shows title, verdict, manual, prophecy, best match, serial and the stamp', () => {
     expect(html).toContain('data-test="persona-title"');
-    expect(html).toContain(a.persona.title);
+    expect(html.replace('<br class="title-br">', '')).toContain(a.persona.title); // 长称号带窄屏断点
     expect(html).toContain(a.persona.verdict);
     for (const m of a.persona.manual) expect(html).toContain(m);
     expect(html).toContain(a.persona.prophecy);
@@ -98,11 +98,20 @@ describe('resultView', () => {
   });
   it('every one of the 16 personas renders with a non-empty title and serial', () => {
     for (let i = 0; i < 16; i++) {
-      const r = resultView({ assessment: assess(strategyAnswers(bitsFromIndex(i))), storageOk: true, canShare: false });
+      const r = resultView({ assessment: assess(strategyAnswers(bitsFromIndex(i))), storageOk: true, canShare: false }).replace('<br class="title-br">', '');
       expect(r).toContain(`data-test="persona-title">${PERSONAS[i].title}<`);
       expect(r).toMatch(/data-test="serial">RS-2026-[0-9A-F]{4}</);
       expect(r).toContain(PERSONAS[15 - i].title);
     }
+  });
+  it('inserts a narrow-screen-only <br class="title-br"> at the semantic break of long titles', () => {
+    const long = resultView({ assessment: assess(strategyAnswers(bitsFromIndex(15))), storageOk: true, canShare: false });
+    expect(long).toContain('<h1 class="persona-title" id="persona-title" tabindex="-1" data-test="persona-title">六边形<br class="title-br">玄学卷王</h1>');
+    const dotted = resultView({ assessment: assess(strategyAnswers(bitsFromIndex(13))), storageOk: true, canShare: false });
+    expect(dotted).toContain('赛博卷王·<br class="title-br">开光版');
+    const short = resultView({ assessment: assess(strategyAnswers(bitsFromIndex(5))), storageOk: true, canShare: false });
+    expect(short).toContain('data-test="persona-title">赛博锦鲤</h1>');
+    expect(short).not.toContain('title-br');
   });
 });
 

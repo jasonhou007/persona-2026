@@ -134,6 +134,7 @@ interface AppState {
 - 字体：标题 `"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif`；正文 `-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif`。不加载网络字体。
 - 布局：移动优先；内容列最大宽 560px，桌面居中；纸卡双线边框（证书感）。
 - 动效：印章「盖下」（scale 2.2→1，rotate −25°→−12°，520ms，延迟 700ms）；条形从 0 增长；题目切换淡入。`prefers-reduced-motion: reduce` 时全部关闭并直接呈现最终状态。
+- 长称号断行：称号与题干用 `text-wrap: balance` 让多行长度接近；375px 下放不进一行的称号（≥ 约 6.3 个全角字）在内容里标注语义断点 `titleBreakAfter`，视图在该处插入只在 <480px 生效的 `<br class="title-br">`，作为不支持 balance 的 WebView 的兜底，保证每行 ≥ 2 字。鉴定书卡片上的称号始终单行，字号在 96→56px 间自适应。e2e 在 375px 与 390px 下分别以开启/关闭 balance 两种方式枚举 16 个称号，断言没有单字行。
 - 对比度（已用 dataviz 校验脚本的 `contrast()` 计算）：正文 ≥ 4.5:1；条形标记对纸面 ≥ 3:1（朱色 5.2:1，对轨道 4.4:1）。
 
 ## 4. 数据模型
