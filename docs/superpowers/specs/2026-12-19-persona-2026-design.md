@@ -189,12 +189,12 @@ interface Progress { v: 1; index: number; answers: number[]; }             // lo
 ## 5. 计分规则
 
 1. 原始分：`raw_d = Σ effects_d(第 i 题所选选项)`。
-2. 可达区间：对每维，`min_d = Σ_i min_options effects_d`，`max_d = Σ_i max_options effects_d`（由题库推出，不手填）。
-3. 归一化：`score_d = round((raw_d − min_d) / (max_d − min_d) × 100)`，夹到 `[0, 100]`。
+2. 区间：对每维由题库推出三个数——`min_d = Σ_i min_options effects_d`，`max_d = Σ_i max_options effects_d`，`mid_d = Σ_i (该题四个选项 effects 之和 / 4)`，即「全部选项随机作答」的期望原始分（不手填）。
+3. 归一化（分段线性）：`raw ≥ mid` 时 `score = 50 + 50·(raw − mid)/(max − mid)`；`raw < mid` 时 `score = 50 − 50·(mid − raw)/(mid − min)`；四舍五入并夹到 `[0, 100]`。这样 50 分恰好代表「随机作答的平均水平」，各维度的高/低比例天然接近一半一半。
 4. 阈值：每维 50；`high_d = score_d ≥ 50`。
 5. 人设：`index = grind·8 + ai·4 + social·2 + mystic`，取 `personas[index]`。
 6. 稳定性：同一组答案永远得到同一结果（纯函数、无随机）。
-7. 可达性保证：单测用 16 个「贪心策略向量」（对每维取高/低，逐题选加权和最大的选项）验证 16 个人设全部可达；另用 2 万组随机答案验证每个人设出现频率在 1%–25% 之间。
+7. 可达性保证：单测用 16 个「贪心策略向量」（对每维取高/低，逐题选加权和最大的选项）验证 16 个人设全部可达；另用 2 万组随机答案验证每个人设出现频率在 2%–12% 之间（实测 3.7%–8.4%）。
 
 编号：`fnv1a(答案串 "0123...")` → 取低 12 位 → `hex = (persona.index << 12) | (hash & 0xFFF)` → 大写 4 位 → `RS-2026-${hex}`。
 
