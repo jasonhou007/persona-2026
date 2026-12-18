@@ -1,0 +1,18 @@
+{
+  "js": [
+    {
+      "file": "index-BxK_nk6g.js",
+      "rawBytes": 38699,
+      "gzipBytes": 15618
+    }
+  ],
+  "css": [
+    {
+      "file": "index-CqARilkK.css",
+      "rawBytes": 11272,
+      "gzipBytes": 3164
+    }
+  ],
+  "jsGzipTotal": 15618,
+  "limitBytes": 153600
+}

@@ -1,0 +1,20 @@
+/* 设计 token：纸、墨、朱。对比度见 docs/superpowers/specs §3.4。 */
+:root {
+  color-scheme: light;
+  --paper: #f4eee3;
+  --paper-2: #fbf7ef;
+  --paper-3: #ece3d3;
+  --ink: #1f1b17;
+  --ink-2: #5a524a;
+  --ink-3: #8a8177;
+  --seal: #b3362b;
+  --seal-deep: #8f2a21;
+  --seal-soft: #ecd9cf;
+  --line: #d8cdbb;
+  --line-2: #e9e1d2;
+  --font-serif: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --radius: 12px;
+  --shadow: 0 12px 32px rgba(31, 27, 23, 0.1);
+  --content-width: 560px;
+}

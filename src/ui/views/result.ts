@@ -26,7 +26,7 @@ export function resultView({ assessment: a, storageOk, canShare }: ResultProps):
       </header>
       <div class="persona-block">
         <p class="persona-label">年度人设</p>
-        <h1 class="persona-title" id="persona-title" data-test="persona-title">${escapeHtml(persona.title)}</h1>
+        <h1 class="persona-title" id="persona-title" tabindex="-1" data-test="persona-title">${escapeHtml(persona.title)}</h1>
         <div class="stamp" data-test="stamp" aria-hidden="true">${stampSvg('stamp-rough-result')}</div>
       </div>
       <p class="verdict">${escapeHtml(persona.verdict)}</p>

@@ -7,6 +7,7 @@ import { homeView } from '../src/ui/views/home';
 import { quizView } from '../src/ui/views/quiz';
 import { interludeView } from '../src/ui/views/interlude';
 import { resultView } from '../src/ui/views/result';
+import { cardModalView, textModalView } from '../src/ui/views/modal';
 import { escapeHtml } from '../src/ui/dom';
 
 describe('homeView', () => {
@@ -102,6 +103,30 @@ describe('resultView', () => {
       expect(r).toMatch(/data-test="serial">RS-2026-[0-9A-F]{4}</);
       expect(r).toContain(PERSONAS[15 - i].title);
     }
+  });
+});
+
+describe('modal views', () => {
+  it('cardModalView shows the image, a long-press hint, a WeChat hint when needed, download and close', () => {
+    const html = cardModalView('data:image/jpeg;base64,AAAA', { title: '赛博锦鲤', inWeChat: true, canDownload: true });
+    expect(html).toContain('role="dialog"');
+    expect(html).toContain('aria-modal="true"');
+    expect(html).toContain('src="data:image/jpeg;base64,AAAA"');
+    expect(html).toContain('alt="2026 年度人设鉴定书：赛博锦鲤"');
+    expect(html).toContain('长按');
+    expect(html).toContain('在浏览器打开');
+    expect(html).toContain('data-action="download"');
+    expect(html).toContain('data-action="close-modal"');
+    const plain = cardModalView('data:image/jpeg;base64,AAAA', { title: '赛博锦鲤', inWeChat: false, canDownload: false });
+    expect(plain).not.toContain('在浏览器打开');
+    expect(plain).not.toContain('data-action="download"');
+  });
+  it('textModalView shows selectable text and a close button', () => {
+    const html = textModalView('RS-2026-1234\nhello & <x>');
+    expect(html).toContain('role="dialog"');
+    expect(html).toContain('readonly');
+    expect(html).toContain('hello &amp; &lt;x&gt;');
+    expect(html).toContain('data-action="close-modal"');
   });
 });
 

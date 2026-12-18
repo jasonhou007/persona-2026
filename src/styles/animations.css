@@ -1,0 +1,115 @@
+/* 所有动效集中在这里；prefers-reduced-motion 时整体关闭并直接呈现最终状态。 */
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* 可点击的容器只做淡入，不做位移：按钮在动效期间位置不变，快速点按不会落空 */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* 印章「盖下」：从大到小、从斜到正，落定时轻微回弹 */
+@keyframes stamp-in {
+  0% {
+    opacity: 0;
+    transform: rotate(-25deg) scale(2.2);
+  }
+  55% {
+    opacity: 0.9;
+    transform: rotate(-12deg) scale(0.94);
+  }
+  75% {
+    transform: rotate(-12deg) scale(1.04);
+  }
+  100% {
+    opacity: 0.85;
+    transform: rotate(-12deg) scale(1);
+  }
+}
+
+@keyframes grow-bar {
+  from {
+    width: 0;
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 8px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+.brand-mark {
+  animation: rise-in 600ms ease-out both;
+}
+.screen-quiz .question {
+  animation: rise-in 220ms ease-out both;
+}
+.screen-quiz .options {
+  animation: fade-in 220ms ease-out 40ms both;
+}
+.screen-interlude {
+  animation: fade-in 260ms ease-out both;
+}
+.screen-result .cert-head,
+.screen-result .persona-block {
+  animation: fade-in 400ms ease-out both;
+}
+.screen-result .verdict,
+.screen-result .cert-section,
+.screen-result .best-match,
+.screen-result .cert-foot {
+  animation: fade-in 400ms ease-out 120ms both;
+}
+.screen-result .stamp {
+  animation: stamp-in 520ms cubic-bezier(0.2, 0.9, 0.3, 1.15) 700ms both;
+}
+.dim-fill {
+  animation: grow-bar 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.dim-row:nth-child(1) .dim-fill {
+  animation-delay: 200ms;
+}
+.dim-row:nth-child(2) .dim-fill {
+  animation-delay: 280ms;
+}
+.dim-row:nth-child(3) .dim-fill {
+  animation-delay: 360ms;
+}
+.dim-row:nth-child(4) .dim-fill {
+  animation-delay: 440ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .stamp {
+    transform: rotate(-12deg);
+    opacity: 0.85;
+  }
+  .toast {
+    transform: translateX(-50%);
+  }
+}
