@@ -170,8 +170,8 @@ export const QUESTIONS: Question[] = [
 ];
 
 export const INTERLUDES: Interlude[] = [
-  { afterQuestion: 5, text: '鉴定进度 1/3：初步判断，你不是机器人。' },
-  { afterQuestion: 10, text: '鉴定进度 2/3：人设轮廓已经出现，请勿中途逃跑。' },
+  { afterQuestion: 5, text: '初步判断，你不是机器人。' },
+  { afterQuestion: 10, text: '人设轮廓已经出现，请勿中途逃跑。' },
 ];
 
 export const QUESTION_COUNT = QUESTIONS.length;
