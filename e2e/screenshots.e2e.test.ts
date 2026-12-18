@@ -10,8 +10,9 @@ const VIEWPORTS = [
   { name: 'desktop', viewport: DESKTOP },
 ];
 
-/** 等印章与条形动效结束后再截图，保证截到的是最终状态。 */
+/** 等印章与条形动效结束后再截图，保证截到的是最终状态；把鼠标移开避免截到 hover 态。 */
 async function settle(page: Page): Promise<void> {
+  await page.mouse.move(0, 0);
   await page.waitForTimeout(1400);
   await settleAnimations(page);
 }

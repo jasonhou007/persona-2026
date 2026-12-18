@@ -221,7 +221,7 @@ export function drawCard(ctx: Ctx, assessment: Assessment, bestMatch: Persona, o
   drawSpaced(ctx, '2027 年一句预言', cx, y + 60, 8);
   ctx.fillStyle = COLOR.ink;
   font(ctx, 34, SERIF, '600');
-  const prophecy = wrapText(assessment.persona.prophecy, CONTENT_WIDTH, (s) => width(ctx, s)).slice(0, 2);
+  const prophecy = wrapText(assessment.persona.prophecy, CONTENT_WIDTH + 80, (s) => width(ctx, s)).slice(0, 2);
   prophecy.forEach((line, i) => drawCentered(ctx, line, cx, y + 110 + i * 46));
   y += 110 + (prophecy.length - 1) * 46;
 
@@ -233,16 +233,16 @@ export function drawCard(ctx: Ctx, assessment: Assessment, bestMatch: Persona, o
   // 编号 + 落款
   ctx.fillStyle = COLOR.ink2;
   font(ctx, 22, SANS);
-  ctx.fillText('编号', MARGIN, 1290);
+  ctx.fillText('编号', MARGIN, 1282);
   ctx.fillStyle = COLOR.ink;
   font(ctx, 44, SANS, '700');
-  drawSpaced(ctx, assessment.serial, MARGIN + width(ctx, 'RS-2026-XXXX') / 2 + 10, 1340, 4);
+  drawSpaced(ctx, assessment.serial, MARGIN + width(ctx, 'RS-2026-XXXX') / 2 + 10, 1330, 4);
   ctx.fillStyle = COLOR.ink2;
   font(ctx, 22, SANS);
-  ctx.fillText(TAGLINE, MARGIN, 1385 - 25);
+  ctx.fillText(TAGLINE, MARGIN, 1374);
 
-  // 印章（右上）
-  drawStamp(ctx, 880, 160, 200);
+  // 印章（右上，避开标题）
+  drawStamp(ctx, 925, 150, 190);
 
   // 二维码（右下，仅当构建时配置了公开地址）
   if (opts.qr && opts.qr.length > 0) {
