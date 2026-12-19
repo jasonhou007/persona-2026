@@ -2,6 +2,8 @@
 
 15 道题 · 1 分钟 · 测你的 2026 年度人设。一个纯前端、移动优先的中文网页小应用：答完 15 道趣味单选题，得到 16 个「年度人设」之一，并能生成一张可保存、可分享的「2026 年度人设鉴定书」卡片。
 
+**线上地址：<https://jasonhou007.github.io/persona-2026/>**（GitHub Pages，推送到 `main` 自动构建发布）。
+
 ![结果页截图](docs/screenshots/mobile-result-persona-15.png)
 
 - 纯静态站点：无后端、无账号、无统计上报、无 Cookie；所有状态只存在浏览器 localStorage。
@@ -58,9 +60,9 @@ e2e 通过 `channel: 'chrome'` 使用本机已安装的 Google Chrome，不会�
 
 ### GitHub Pages
 
-1. 把仓库推到 GitHub，`npm run build` 的产物在 `dist/`。
-2. 在仓库 Settings → Pages 选择「GitHub Actions」，使用官方的 `actions/upload-pages-artifact` + `actions/deploy-pages` 工作流，上传目录设为 `dist`；或者选择「Deploy from a branch」，把 `dist/` 的内容发布到 `gh-pages` 分支。
-3. 站点会落在 `https://<用户名>.github.io/<仓库名>/` 这样的子路径下，本项目用相对路径，无需改动。建议在构建时设置 `VITE_PUBLIC_URL=https://<用户名>.github.io/<仓库名>/`（见下文），让分享链接、二维码和 `og:image` 使用绝对地址。
+已上线：<https://jasonhou007.github.io/persona-2026/>。仓库 Settings → Pages 的来源是「GitHub Actions」，`.github/workflows/pages.yml` 在每次推送 `main` 时自动构建并发布：`actions/configure-pages` → `npm ci && npm run build` → `actions/upload-pages-artifact` 上传 `dist/` → `actions/deploy-pages`。构建时设置了 `VITE_PUBLIC_URL=https://jasonhou007.github.io/persona-2026/`，所以鉴定书卡片带二维码，复制结果的链接和 `og:url` / `og:image` 都是绝对地址。
+
+换账号或仓库名重新部署：新建公开仓库，Settings → Pages 选「GitHub Actions」，推送 `main`，再把工作流里的 `VITE_PUBLIC_URL` 改成新地址。站点会落在 `https://<用户名>.github.io/<仓库名>/` 这样的子路径下，本项目用相对路径（manifest 的 `start_url` 和图标也是 `./`），无需其它改动。
 
 ### Vercel
 
